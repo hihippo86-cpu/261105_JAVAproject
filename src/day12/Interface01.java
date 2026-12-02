@@ -1,0 +1,85 @@
+package day12;
+
+public class Interface01 {
+
+	public static void main(String[] args) {
+		// 인터페이스 
+		/*추상 메서드와 상수(final) 로만 이루어 진 것.
+		 * 추상메서드는 미완성 메서드 (선언부만 있고, 구현이 없는 메서드)
+		 * 추상 클래스는 일반메서드와 + 추상메서드
+		 * 인터페이스는 추상메서드만 있음
+		 * 
+		 * 추상클래스/인터페이스 둘다 객체 생성은 안됨.
+		 * 반드시 구현해야만 객체를 생성할 수 있음.
+		 * 
+		 * 인터페이스
+		 * -기능요약서 :메뉴얼 화
+		 * -구현 : implements
+		 * -멤버변수를 포함하지 않음
+		 * -각자 구현하는 구현클래스가 멤버변수가 다양하다는 것을 고려해서 표준화 된 메서드로 정리
+		 * 
+		 * 
+		 * 상속:다중 상속 불가능(단일상속원칙)
+		 * 구현:다중 구현이 가능
+		 * 상속+구현 :동시에 가능
+		 * 
+		 * 
+		 */
+		TV t = new TV();
+		t.turnOn();
+		t.volUp();
+		t.volDown();
+		t.turnOff();
+	}
+
+}
+
+interface Power{
+	abstract void turnOn();
+	abstract void turnOff();
+	//abstract 써도 되고 안써도 되고~
+}
+
+interface Remocon{
+	void volUp();
+	void volDown();
+	
+}
+//다중구현시 class 클래스명 implements 인터페이스명, 인터페이스명{}
+//상속 +구현 = class 클래스명 extends 상속클래스명 implements 인터페이스명{}
+class TV implements Power , Remocon{
+
+	private boolean power;
+	private int vol;
+	
+	
+	@Override
+	public void volUp() {
+		// TODO Auto-generated method stub
+		vol++;
+		System.out.println("볼륨:"+ vol);
+	}
+
+	@Override
+	public void volDown() {
+		// TODO Auto-generated method stub
+		vol--;
+		System.out.println("볼륨:"+ vol);
+	}
+
+	@Override
+	public void turnOn() {
+		// TODO Auto-generated method stub
+		power = true;
+		System.out.println("전원이 켜졌습니다.");
+	}
+
+	@Override
+	public void turnOff() {
+		// TODO Auto-generated method stub
+		power = false;
+		System.out.println("전원이 꺼졌습니다.");
+	}
+	
+	
+}
